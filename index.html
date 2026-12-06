@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Елизавета Глазова — Портфолио и резюме</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #18181B;
+      --muted: #52525B;
+      --border: #E4E4E7;
+      --accent: #1E293B;
+      --accent-soft: #F1F5F9;
+      --tag-pm: #DBEAFE;
+      --tag-pm-text: #1E40AF;
+      --tag-da: #DCFCE7;
+      --tag-da-text: #166534;
+      --tag-mk: #FEF3C7;
+      --tag-mk-text: #92400E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Верхняя панель управления */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .toolbar-left { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-soft); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--accent); }
+    .btn.active-edit {
+      background: #DC2626;
+      color: #fff;
+      border-color: #DC2626;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+    }
+
+    /* Шапка резюме */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 28px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .contacts a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .contacts a:hover { text-decoration: underline; }
+
+    /* Фильтры направлений */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .filter-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Секции */
+    section { margin-bottom: 36px; }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Навыки */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .skill-card h3 { font-size: 15px; margin-bottom: 8px; }
+    .skill-card p { font-size: 14px; color: var(--muted); }
+
+    /* Карточки проектов */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .project-card.hidden { display: none; }
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .project-title { font-size: 19px; font-weight: 700; }
+    .project-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .tag-pm { background: var(--tag-pm); color: var(--tag-pm-text); }
+    .tag-da { background: var(--tag-da); color: var(--tag-da-text); }
+    .tag-mk { background: var(--tag-mk); color: var(--tag-mk-text); }
+
+    .project-list {
+      margin: 14px 0 18px 18px;
+      font-size: 14.5px;
+      color: #27272A;
+    }
+    .project-list li { margin-bottom: 6px; }
+
+    /* Галерея фото в карточке */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .photo-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      background: #F4F4F5;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      display: block;
+    }
+    .remove-photo {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    body.editing .remove-photo { display: block; }
+
+    .upload-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1.5px dashed #A1A1AA;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      background: #FAFAFA;
+    }
+    body.editing .upload-box { display: block; }
+    .upload-box:hover { border-color: var(--accent); color: var(--text); }
+
+    .delete-card-btn {
+      display: none;
+      margin-top: 14px;
+      color: #DC2626;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    body.editing .delete-card-btn { display: inline-block; }
+
+    .add-project-bar { display: none; margin-top: 16px; }
+    body.editing .add-project-bar { display: block; }
+
+    /* Подсветка редактируемых полей */
+    body.editing [contenteditable="true"] {
+      outline: 1.5px dashed #3B82F6;
+      outline-offset: 3px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.04);
+    }
+
+    /* Лайтбокс для увеличения фото */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92%; max-height: 90vh; border-radius: 8px; }
+
+    @media print {
+      .toolbar, .filter-bar, .upload-box, .add-project-bar, .delete-card-btn { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .container { padding: 0; max-width: 100%; }
+      .project-card, header, .skill-card { border: none; padding: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-left">Портфолио и резюме • Нажмите «Режим редактирования», чтобы менять текст и добавлять фото</div>
+    <div class="toolbar-actions">
+      <button class="btn" id="editToggleBtn" onclick="toggleEditMode()">✏️ Режим редактирования</button>
+      <button class="btn btn-primary" onclick="downloadUpdatedHTML()">⬇️ Скачать HTML</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="pill" contenteditable="false">НИУ ВШЭ СПб • Социология и социальная информатика (2 курс)</span>
+        <span class="pill" contenteditable="false">Английский C1 (Europass) • Французский A2</span>
+        <span class="pill" contenteditable="false">Санкт-Петербург / Удаленно</span>
+      </div>
+      <h1 class="editable">Елизавета Глазова</h1>
+      <p class="subtitle editable">
+        Junior Project / Product Manager, исследователь данных и контент-стратег. Объединяю социологический и количественный анализ (R, Python, Excel) с опытом запуска образовательных проектов, управления командами и визуальной упаковки в Figma.
+      </p>
+      <div class="contacts">
+        <span>📱 <a href="tel:+79313647912" class="editable">+7 (931) 364-79-12</a></span>
+        <span>✉️ <a href="mailto:glazovaelze@gmail.com" class="editable">glazovaelze@gmail.com</a></span>
+        <span>✈️ <a href="https://t.me/glazovaes" target="_blank" class="editable">@glazovaes</a></span>
+        <span>💻 <a href="https://github.com/LizzUni" target="_blank" class="editable">github.com/LizzUni</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Ключевые компетенции</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3 class="editable">Управление проектами и продуктом</h3>
+          <p class="editable">Координация команд (5–7 человек), постановка задач и спринтов в Jira и Notion, составление гайдов, фандрайзинг и работа со спонсорами, прототипирование в Figma.</p>
+        </div>
+        <div class="skill-card">
+          <h3 class="editable">Аналитика данных и исследования</h3>
+          <p class="editable">Количественный и качественный контент-анализ, дизайн выборки, статистические тесты и визуализация в R (ggplot2), Excel / Google Таблицы, базовый Python.</p>
+        </div>
+        <div class="skill-card">
+          <h3 class="editable">Маркетинг, SMM и визуал</h3>
+          <p class="editable">Запуск и рост Telegram-комьюнити с нуля, контент-стратегия, бренд-коллаборации, дизайн презентаций и соцсетей (Figma, Canva, Procreate, DaVinci Resolve).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проекты, исследования и опыт</h2>
+
+      <div class="filter-bar">
+        <span class="filter-label">Фокус резюме:</span>
+        <button class="filter-btn active" onclick="filterProjects('all', this)">Все проекты</button>
+        <button class="filter-btn" onclick="filterProjects('pm', this)">Project / Product Management</button>
+        <button class="filter-btn" onclick="filterProjects('da', this)">Аналитика и исследования</button>
+        <button class="filter-btn" onclick="filterProjects('mk', this)">Маркетинг и SMM</button>
+      </div>
+
+      <div class="projects-grid" id="projectsContainer">
+
+        <!-- Проект 1 -->
+        <article class="project-card" data-categories="pm mk">
+          <div class="project-header">
+            <div>
+              <div class="project-title editable">Школа юного социолога (НИУ ВШЭ) — Менеджер проектов и руководитель SMM</div>
+              <div class="project-meta editable">2025 — настоящее время • Образовательный проект для старшеклассников</div>
+            </div>
+            <div class="tags">
+              <span class="tag tag-pm">Project Management</span>
+              <span class="tag tag-mk">SMM &amp; Design</span>
+            </div>
+          </div>
+          <ul class="project-list">
+            <li class="editable">Координировала работу проектной команды из 5 человек в Jira и Notion: распределяла задачи и контролировала дедлайны интенсивов.</li>
+            <li class="editable">Руководила отделом SMM (2 человека в подчинении), разработала гайды по онбордингу и визуальный стиль в Figma, вырастив Telegram-канал до ~300 вовлеченных подписчиков.</li>
+            <li class="editable">Привлекла коммерческого партнера (кофейня Baggins) для совместной коллаборации и поддержки мероприятий.</li>
+          </ul>
+          <div class="gallery"></div>
+          <label class="upload-box">
+            + Загрузить фото проекта или скриншоты из Figma (можно выбрать несколько)
+            <input type="file" accept="image/*" multiple="" style="display:none" onchange="handleImageUpload(event, this)">
+          </label>
+          <button class="delete-card-btn" onclick="deleteCard(this)">Удалить карточку</button>
+        </article>
+
+        <!-- Проект 2 -->
+        <article class="project-card" data-categories="da mk">
+          <div class="project-header">
+            <div>
+              <div class="project-title editable">Эмпирическое исследование алгоритмической циркуляции трендов (RU vs EN)</div>
+              <div class="project-meta editable">2026 • Исследовательский проект для научной конференции (НИУ ВШЭ)</div>
+            </div>
+            <div class="tags">
+              <span class="tag tag-da">Data &amp; Research</span>
+              <span class="tag tag-mk">Trend Analytics</span>
+            </div>
+          </div>
+          <ul class="project-list">
+            <li class="editable">Сформировала и закодировала корпус из N = 127 публикаций (Reels/посты) в русско- и англоязычном сегментах с проверкой межкодировщицкой согласованности.</li>
+            <li class="editable">Выполнила статистический анализ и серию визуализаций в RStudio (ggplot2) и Excel, выявив различия в доле крупных акторов (41% в EN против 25,8% в RU) и коммерциализации контента (57,6% в RU).</li>
+          </ul>
+          <div class="gallery"></div>
+          <label class="upload-box">
+            + Загрузить графики из RStudio / презентации исследования
+            <input type="file" accept="image/*" multiple="" style="display:none" onchange="handleImageUpload(event, this)">
+          </label>
+          <button class="delete-card-btn" onclick="deleteCard(this)">Удалить карточку</button>
+        </article>
+
+        <!-- Проект 3 -->
+        <article class="project-card" data-categories="pm mk">
+          <div class="project-header">
+            <div>
+              <div class="project-title editable">Городской турнир по дебатам «Слово Молодым» — Менеджер проекта</div>
+              <div class="project-meta editable">2025 — 2026 • Образовательный чемпионат для старшеклассников и студентов</div>
+            </div>
+            <div class="tags">
+              <span class="tag tag-pm">Event &amp; Project Management</span>
+              <span class="tag tag-mk">Partnerships</span>
+            </div>
+          </div>
+          <ul class="project-list">
+            <li class="editable">Организовала проведение чемпионата и координацию команды из 5–7 человек (логистика, тайминг раундов, судейский корпус).</li>
+            <li class="editable">Провела переговоры со спонсорами и сформировала партнерский пул с бонусами и призовым фондом для участников.</li>
+            <li class="editable">Разработала и провела серию мастер-классов по аргументации и структуре дебатов.</li>
+          </ul>
+          <div class="gallery"></div>
+          <label class="upload-box">
+            + Загрузить фото с турнира или мастер-классов
+            <input type="file" accept="image/*" multiple="" style="display:none" onchange="handleImageUpload(event, this)">
+          </label>
+          <button class="delete-card-btn" onclick="deleteCard(this)">Удалить карточку</button>
+        </article>
+
+        <!-- Проект 4 -->
+        <article class="project-card" data-categories="da pm">
+          <div class="project-header">
+            <div>
+              <div class="project-title editable">Бизнес-кейс ПАО «Совкомбанк» и международные школы (BIT Zhuhai / Tokai University)</div>
+              <div class="project-meta editable">2026 • Прикладная аналитика, ИИ и кросс-культурные проекты</div>
+            </div>
+            <div class="tags">
+              <span class="tag tag-da">Business Research</span>
+              <span class="tag tag-pm">International</span>
+            </div>
+          </div>
+          <ul class="project-list">
+            <li class="editable">Провела прикладное бизнес-исследование клиентских практик и подготовила продуктовые рекомендации для ПАО «Совкомбанк».</li>
+            <li class="editable">Прошла летнюю школу по искусственному интеллекту в Beijing Institute of Technology (Zhuhai) и стипендиальную программу Tokai University (Япония) с организацией кросс-культурных онлайн-мероприятий.</li>
+          </ul>
+          <div class="gallery"></div>
+          <label class="upload-box">
+            + Загрузить сертификаты или фото с программ
+            <input type="file" accept="image/*" multiple="" style="display:none" onchange="handleImageUpload(event, this)">
+          </label>
+          <button class="delete-card-btn" onclick="deleteCard(this)">Удалить карточку</button>
+        </article>
+
+        <!-- Проект 5 -->
+        <article class="project-card" data-categories="pm">
+          <div class="project-header">
+            <div>
+              <div class="project-title editable">Фотостудия Shot&amp;Story — Администратор и координатор загрузки</div>
+              <div class="project-meta editable">Январь 2026 — Май 2026 • Операционное управление и сервис</div>
+            </div>
+            <div class="tags">
+              <span class="tag tag-pm">Operations &amp; Service</span>
+            </div>
+          </div>
+          <ul class="project-list">
+            <li class="editable">Управляла расписанием и клиентским потоком, обеспечивая близкую к 100% заполняемость слотов в свои смены и высокий процент повторных записей.</li>
+            <li class="editable">Вела регулярную операционную отчетность и анализировала загрузку календаря.</li>
+          </ul>
+          <div class="gallery"></div>
+          <label class="upload-box">
+            + Загрузить фото
+            <input type="file" accept="image/*" multiple="" style="display:none" onchange="handleImageUpload(event, this)">
+          </label>
+          <button class="delete-card-btn" onclick="deleteCard(this)">Удалить карточку</button>
+        </article>
+
+      </div>
+
+      <div class="add-project-bar">
+        <button class="btn btn-primary" onclick="addNewProject()">+ Добавить новый проект или сертификат</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Лайтбокс для просмотра фото -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Просмотр">
+  </div>
+
+  <script>
+    let isEditing = false;
+
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      document.body.classList.toggle('editing', isEditing);
+      const btn = document.getElementById('editToggleBtn');
+      btn.classList.toggle('active-edit', isEditing);
+      btn.textContent = isEditing ? '✅ Завершить редактирование' : '✏️ Режим редактирования';
+
+      document.querySelectorAll('.editable').forEach(el => {
+        el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+      });
+    }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          const cats = card.getAttribute('data-categories') || '';
+          card.classList.toggle('hidden', !cats.includes(category));
+        }
+      });
+    }
+
+    function handleImageUpload(event, input) {
+      const files = Array.from(event.target.files);
+      const gallery = input.closest('.project-card').querySelector('.gallery');
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const item = document.createElement('div');
+          item.className = 'photo-item';
+          item.innerHTML = `
+            <img src="${e.target.result}" alt="Фото проекта" onclick="openLightbox(this.src)">
+            <button class="remove-photo" onclick="this.parentElement.remove()">✕</button>
+          `;
+          gallery.appendChild(item);
+        };
+        reader.readAsDataURL(file);
+      });
+      input.value = '';
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function deleteCard(btn) {
+      if (confirm('Удалить эту карточку проекта?')) {
+        btn.closest('.project-card').remove();
+      }
+    }
+
+    function addNewProject() {
+      const container = document.getElementById('projectsContainer');
+      const article = document.createElement('article');
+      article.className = 'project-card';
+      article.setAttribute('data-categories', 'pm da mk');
+      article.innerHTML = `
+        <div class="project-header">
+          <div>
+            <div class="project-title editable" contenteditable="true">Название нового проекта или курса</div>
+            <div class="project-meta editable" contenteditable="true">2026 • Роль или платформа</div>
+          </div>
+          <div class="tags">
+            <span class="tag tag-pm">Project</span>
+            <span class="tag tag-da">Analytics</span>
+          </div>
+        </div>
+        <ul class="project-list">
+          <li class="editable" contenteditable="true">Опишите задачу, инструменты и конкретный результат.</li>
+        </ul>
+        <div class="gallery"></div>
+        <label class="upload-box">
+          + Загрузить фото или сертификат
+          <input type="file" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, this)">
+        </label>
+        <button class="delete-card-btn" onclick="deleteCard(this)">Удалить карточку</button>
+      `;
+      container.appendChild(article);
+    }
+
+    function downloadUpdatedHTML() {
+      // Выключаем режим редактирования перед сохранением, чтобы файл скачался чистым
+      const wasEditing = isEditing;
+      if (wasEditing) toggleEditMode();
+
+      // Показываем все карточки перед сохранением
+      document.querySelectorAll('.project-card').forEach(c => c.classList.remove('hidden'));
+
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (wasEditing) toggleEditMode();
+    }
+  </script>
+
+</body></html>
